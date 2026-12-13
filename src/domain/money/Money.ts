@@ -9,7 +9,29 @@ export class Money {
     return new Money(grosze);
   }
 
+  static zero(): Money {
+    return new Money(0);
+  }
+
+  static min(a: Money, b: Money): Money {
+    return Money.fromGrosze(Math.min(a.grosze, b.grosze));
+  }
+
   add(other: Money): Money {
     return Money.fromGrosze(this.grosze + other.grosze);
+  }
+
+  /** Rzuca wyjątek, gdy wynik byłby ujemny. */
+  subtract(other: Money): Money {
+    return Money.fromGrosze(this.grosze - other.grosze);
+  }
+
+  multiply(factor: number): Money {
+    return Money.fromGrosze(this.grosze * factor);
+  }
+
+  /** Procent kwoty zaokrąglony do grosza (połówki w górę). */
+  percentage(percent: number): Money {
+    return Money.fromGrosze(Math.round((this.grosze * percent) / 100));
   }
 }
