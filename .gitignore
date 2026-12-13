@@ -48,3 +48,7 @@ next-env.d.ts
 /.stryker-tmp/
 /test-results/
 /playwright-report/
+
+# lokalna baza SQLite
+*.db
+*.db-*

@@ -3,7 +3,7 @@
   "testRunner": "vitest",
   "vitest": { "configFile": "vitest.unit.config.mts" },
   "mutate": ["src/domain/**/*.ts"],
-  "ignorePatterns": [".next", "coverage", "playwright-report", "test-results"],
+  "ignorePatterns": ["*.db*", ".next", "coverage", "playwright-report", "test-results"],
   "reporters": ["clear-text", "progress", "html"],
   "thresholds": { "high": 90, "low": 80, "break": 80 }
 }
