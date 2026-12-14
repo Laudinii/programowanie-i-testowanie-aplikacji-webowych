@@ -8,7 +8,9 @@ export default defineConfig({
   use: { baseURL, trace: "retain-on-failure" },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: "npm run build && npm start -- --port 3100",
+    // Osobna baza, aby testy nie zmieniały danych w local.db.
+    env: { DATABASE_URL: "file:e2e.db" },
+    command: "npm run db:setup && npm run build && npm start -- --port 3100",
     url: baseURL,
     timeout: 180_000,
     reuseExistingServer: false,
