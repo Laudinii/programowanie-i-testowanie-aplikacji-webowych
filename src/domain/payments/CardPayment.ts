@@ -33,7 +33,7 @@ function passesLuhn(digits: string): boolean {
     const digit = Number(char);
     if (index % 2 === 0) return total + digit;
     const doubled = digit * 2;
-    return total + (doubled > 9 ? doubled - 9 : doubled);
+    return total + (digit > 4 ? doubled - 9 : doubled);
   }, 0);
   return sum % 10 === 0;
 }

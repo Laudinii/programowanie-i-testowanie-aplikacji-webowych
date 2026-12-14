@@ -110,7 +110,7 @@ Błędy mają jeden format: `{ error: { code, message } }` z kodami 400, 401, 40
 | ------------ | ---------------------------------------------------- | ------------------------------------------ |
 | Jednostkowe  | `domain/`: kwoty, koszyk, rabaty, płatności, statusy | ok. 40 testów, pokrycie `domain/` min. 90% |
 | Integracyjne | handlery API z serwisami i prawdziwą bazą SQLite     | ok. 20 testów                              |
-| Mutacyjne    | Stryker na `src/domain/**`                           | wynik min. 80%                             |
+| Mutacyjne    | Stryker na `src/domain/**`                           | wynik 100%                                 |
 | E2E          | Playwright, Chromium, działająca aplikacja           | 6 scenariuszy                              |
 | Manualne     | scenariusze wykonywane ręcznie                       | 10 scenariuszy                             |
 

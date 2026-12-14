@@ -5,5 +5,5 @@
   "mutate": ["src/domain/**/*.ts"],
   "ignorePatterns": ["*.db*", ".next", "coverage", "playwright-report", "test-results"],
   "reporters": ["clear-text", "progress", "html"],
-  "thresholds": { "high": 90, "low": 80, "break": 80 }
+  "thresholds": { "high": 100, "low": 90, "break": 100 }
 }

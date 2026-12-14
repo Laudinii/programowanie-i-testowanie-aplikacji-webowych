@@ -10,7 +10,7 @@ Wyniki z 14.12.2026, uzyskane na świeżo sklonowanym repozytorium (Windows 10, 
 | ------------ | ------------------ | --------------- | -------------------------------------------- | ---------------------- |
 | Jednostkowe  | Vitest             | 158             | wszystkie OK, pokrycie `src/domain/` 100%    | ok. 40, pokrycie 90%   |
 | Integracyjne | Vitest             | 110             | wszystkie OK                                 | ok. 20                 |
-| Mutacyjne    | Stryker            | 265 mutantów    | 264 zabite, 99,62%                           | 80%                    |
+| Mutacyjne    | Stryker            | 265 mutantów    | 265 zabitych, 100%                           | 100%                   |
 | E2E          | Playwright         | 6               | wszystkie OK                                 | 6 scenariuszy          |
 | Manualne     | człowiek           | 10 scenariuszy  | wszystkie OK                                 | 10 scenariuszy         |
 
@@ -60,13 +60,16 @@ Pokrycie kodu w tym samym momencie wynosiło 100%, a mimo to testy mutacyjne wsk
 | Etap 2                         | 118               | 248     | 243    | 5        | 97,98% |
 | Etap 7, przed dopisaniem testów | 152               | 265     | 260    | 5        | 98,11% |
 | Etap 7, po dopisaniu testów    | 158               | 265     | 264    | 1        | 99,62% |
+| Etap 7, po zmianie warunku     | 158               | 265     | 265    | 0        | 100%   |
 
 Mutantów jest więcej niż w Etapie 2, bo w międzyczasie powiększył się kod domeny. Przeżyły te same mutanty co w pierwszym przebiegu. Dopisane testy:
 
 - `Order.test.ts`: lista z `allowedStatusChanges` dla każdego statusu. Z tej listy powstają przyciski w panelu administratora, więc błędny wpis pokazałby akcję, której nie da się wykonać.
 - `errors.test.ts`: nazwa i komunikat błędów domeny.
 
-Pozostał jeden mutant równoważny: `doubled > 9` zamienione na `doubled >= 9` w `CardPayment.ts`. Podwojona cyfra jest zawsze parzysta, więc nigdy nie wynosi 9 i oba warunki dają ten sam wynik. Żaden test nie może go zabić.
+Po dopisaniu testów pozostał jeden mutant równoważny: `doubled > 9` zamienione na `doubled >= 9` w `CardPayment.ts`. Podwojona cyfra jest zawsze parzysta, więc nigdy nie wynosi 9 i oba warunki dają ten sam wynik. Żaden test nie mógł go zabić.
+
+Warunek zapisano więc jako `digit > 4`. Działa tak samo, bo podwojona cyfra przekracza 9 dokładnie wtedy, gdy cyfra jest większa od 4. Mutant `digit >= 4` daje już błędny wynik dla cyfry 4 i istniejące testy go wykrywają. Próg w konfiguracji Strykera podniesiono z 80% do 100%.
 
 ## Testy E2E
 
@@ -101,7 +104,7 @@ Po poprawkach ten sam skrypt nie wykrył przewijania w poziomie na żadnym spraw
 ## Wnioski
 
 - **Pokrycie nie mówi, czy testy są dobre.** Przy pokryciu 100% testy mutacyjne wskazały cztery miejsca, w których zmiana kodu nie powodowała błędu żadnego testu.
-- **Wynik mutacyjny 100% nie zawsze jest osiągalny.** Ostatni mutant jest równoważny, więc nie da się go zabić testem.
+- **Mutanta równoważnego nie da się zabić testem.** Ostatni przeżyły mutant zniknął dopiero po zapisaniu warunku w inny sposób, bez zmiany działania kodu.
 - **Każdy rodzaj testów sprawdza co innego.** Testy jednostkowe pilnują reguł sklepu, integracyjne uprawnień i transakcji, a E2E całej ścieżki użytkownika.
 - **Testy automatyczne nie oceniają wyglądu.** Błędy układu na telefonie wyszły dopiero przy sprawdzaniu widoków na wąskim ekranie. Dlatego potrzebne są też testy manualne.
 - **Oddzielenie domeny od bazy ułatwia testowanie.** Testy jednostkowe trwają kilka sekund, dzięki czemu testy mutacyjne, które uruchamiają je wielokrotnie, kończą się w niecałą minutę.

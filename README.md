@@ -16,7 +16,7 @@ Projekt zawiera pięć rodzajów testów:
 | ------------ | ------------------------------------------------------------------------------------------ | -------------- | ------------------------ | -------------------------- |
 | Jednostkowe  | [tests/unit](tests/unit)                                                                   | 158            | OK, pokrycie domeny 100% | `npm run test:unit`        |
 | Integracyjne | [tests/integration](tests/integration)                                                     | 110            | OK                       | `npm run test:integration` |
-| Mutacyjne    | [wyniki](docs/sprawozdanie.md#testy-mutacyjne), [konfiguracja](stryker.config.json)         | 265 mutantów   | 99,62% zabitych          | `npm run test:mutation`    |
+| Mutacyjne    | [wyniki](docs/sprawozdanie.md#testy-mutacyjne), [konfiguracja](stryker.config.json)         | 265 mutantów   | 100% zabitych            | `npm run test:mutation`    |
 | E2E          | [tests/e2e](tests/e2e)                                                                     | 6              | OK                       | `npm run test:e2e`         |
 | Manualne     | [docs/testy-manualne.md](docs/testy-manualne.md)                                           | 10 scenariuszy | OK                       | ręcznie                    |
 
