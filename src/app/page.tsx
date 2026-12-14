@@ -1,6 +1,7 @@
 import Form from "next/form";
 import Link from "next/link";
 import { Availability } from "@/components/Availability";
+import { firstValue } from "@/components/firstValue";
 import { formatMoney } from "@/components/formatMoney";
 import { getProductService } from "@/server/services";
 
@@ -85,9 +86,4 @@ export default async function CatalogPage({ searchParams }: PageProps<"/">) {
       )}
     </>
   );
-}
-
-/** Pusty parametr oznacza brak filtra, a z powtórzonego liczy się pierwszy. */
-function firstValue(value: string | string[] | undefined): string | undefined {
-  return (Array.isArray(value) ? value[0] : value) || undefined;
 }

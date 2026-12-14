@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { type SubmitEvent, useState } from "react";
-import { postJson } from "@/components/postJson";
+import { sendJson } from "@/components/sendJson";
 
 const MODES = {
   login: {
@@ -37,7 +37,7 @@ export function AuthForm() {
     const credentials = Object.fromEntries(new FormData(event.currentTarget));
     setPending(true);
     setError(undefined);
-    const message = await postJson(view.url, credentials);
+    const message = await sendJson("POST", view.url, credentials);
     if (message) {
       setError(message);
       setPending(false);

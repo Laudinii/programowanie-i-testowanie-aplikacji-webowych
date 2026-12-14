@@ -1,8 +1,14 @@
-/** Wysyła żądanie POST do API. Zwraca komunikat błędu albo `undefined`, gdy się udało. */
-export async function postJson(url: string, body?: unknown): Promise<string | undefined> {
+type Method = "POST" | "PATCH" | "DELETE";
+
+/** Wysyła żądanie do API. Zwraca komunikat błędu albo `undefined`, gdy się udało. */
+export async function sendJson(
+  method: Method,
+  url: string,
+  body?: unknown,
+): Promise<string | undefined> {
   try {
     const response = await fetch(url, {
-      method: "POST",
+      method,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
     });

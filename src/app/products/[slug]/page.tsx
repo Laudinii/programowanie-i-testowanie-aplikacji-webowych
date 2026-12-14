@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import { Availability } from "@/components/Availability";
 import { formatMoney } from "@/components/formatMoney";
+import { getCurrentAccount } from "@/server/http/currentAccount";
 import { getProductService } from "@/server/services";
+import { AddToCartForm } from "./AddToCartForm";
 
 type Props = PageProps<"/products/[slug]">;
 
@@ -21,6 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const product = await findProduct((await params).slug);
+  const account = await getCurrentAccount();
 
   return (
     <>
@@ -35,6 +38,17 @@ export default async function ProductPage({ params }: Props) {
         <p className="mt-1">
           <Availability stock={product.stock} />
         </p>
+        {account?.role === "customer" && product.stock > 0 && (
+          <AddToCartForm productId={product.id} />
+        )}
+        {!account && (
+          <p className="mt-6">
+            <Link href="/login" className="underline">
+              Zaloguj się
+            </Link>
+            , aby kupować.
+          </p>
+        )}
       </article>
     </>
   );

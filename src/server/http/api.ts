@@ -5,6 +5,7 @@ import { ServiceError, type ServiceErrorCode } from "@/server/errors";
 
 const STATUS: Record<ServiceErrorCode, number> = {
   unauthorized: 401,
+  payment_declined: 402,
   forbidden: 403,
   not_found: 404,
   conflict: 409,
@@ -36,6 +37,11 @@ function toErrorResponse(error: unknown): NextResponse {
 
 function errorResponse(status: number, code: string, message: string): NextResponse {
   return NextResponse.json({ error: { code, message } }, { status });
+}
+
+/** Identyfikator z adresu albo `undefined`, gdy nie jest liczbą. */
+export function parseId(id: string): number | undefined {
+  return /^\d{1,15}$/.test(id) ? Number(id) : undefined;
 }
 
 /** Treść żądania sprawdzona schematem. Rzuca `ValidationError` z pierwszym komunikatem. */

@@ -14,6 +14,16 @@ export async function Header() {
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
           {account ? (
             <>
+              {account.role === "customer" && (
+                <>
+                  <Link href="/cart" className="underline">
+                    Koszyk
+                  </Link>
+                  <Link href="/orders" className="underline">
+                    Moje zamówienia
+                  </Link>
+                </>
+              )}
               <span className="break-all">
                 {account.email}
                 {account.role === "admin" && " (administrator)"}

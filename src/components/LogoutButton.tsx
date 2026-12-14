@@ -2,14 +2,14 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { postJson } from "./postJson";
+import { sendJson } from "./sendJson";
 
 export function LogoutButton() {
   const router = useRouter();
   const [error, setError] = useState<string>();
 
   async function logout() {
-    const message = await postJson("/api/auth/logout");
+    const message = await sendJson("POST", "/api/auth/logout");
     setError(message);
     if (message) return;
     router.push("/");

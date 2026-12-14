@@ -1,4 +1,9 @@
-export type ServiceErrorCode = "unauthorized" | "forbidden" | "not_found" | "conflict";
+export type ServiceErrorCode =
+  | "unauthorized"
+  | "payment_declined"
+  | "forbidden"
+  | "not_found"
+  | "conflict";
 
 /** Błąd przypadku użycia. Komunikat jest przeznaczony dla użytkownika. */
 export class ServiceError extends Error {
