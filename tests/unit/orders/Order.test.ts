@@ -4,7 +4,7 @@ import { PercentageDiscount } from "@/domain/discounts/PercentageDiscount";
 import { InvalidStatusChangeError } from "@/domain/errors";
 import { Money } from "@/domain/money/Money";
 import { Order } from "@/domain/orders/Order";
-import type { OrderStatus } from "@/domain/orders/OrderStatus";
+import { allowedStatusChanges, type OrderStatus } from "@/domain/orders/OrderStatus";
 import type { PaymentResult } from "@/domain/payments/PaymentMethod";
 import { item } from "../builders";
 
@@ -81,5 +81,18 @@ describe("Order", () => {
     const order = orderWithStatus("awaiting_payment");
     order.applyPayment(result);
     expect(order.status).toBe(expected);
+  });
+});
+
+describe("allowedStatusChanges", () => {
+  // Z tej listy powstają przyciski w panelu administratora.
+  it.each<{ status: OrderStatus; expected: OrderStatus[] }>([
+    { status: "awaiting_payment", expected: ["paid", "cancelled"] },
+    { status: "paid", expected: ["shipped"] },
+    { status: "shipped", expected: ["delivered"] },
+    { status: "delivered", expected: [] },
+    { status: "cancelled", expected: [] },
+  ])("zwraca zmiany dozwolone dla statusu $status", ({ status, expected }) => {
+    expect(allowedStatusChanges(status)).toEqual(expected);
   });
 });

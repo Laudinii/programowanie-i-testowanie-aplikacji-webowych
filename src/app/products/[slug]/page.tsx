@@ -33,7 +33,7 @@ export default async function ProductPage({ params }: Props) {
       <article className="mt-4 max-w-2xl rounded-lg border border-stone-200 bg-white p-6">
         <p className="text-sm text-stone-600">{product.category}</p>
         <h1 className="mt-1 text-3xl font-bold">{product.name}</h1>
-        <p className="mt-4">{product.description}</p>
+        <p className="mt-4 whitespace-pre-line">{product.description}</p>
         <p className="mt-6 text-2xl font-bold">{formatMoney(product.price)}</p>
         <p className="mt-1">
           <Availability stock={product.stock} />

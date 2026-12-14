@@ -26,7 +26,7 @@ export default async function AdminProductsPage() {
           {products.map(({ id, name, category, price, stock, hidden }) => (
             <li key={id} className="flex flex-wrap items-center justify-between gap-4 p-5">
               <div className="min-w-0">
-                <h2 className="font-semibold break-words">
+                <h2 className="font-semibold">
                   {name}
                   {hidden && <span className="font-normal text-amber-800"> (ukryty)</span>}
                 </h2>

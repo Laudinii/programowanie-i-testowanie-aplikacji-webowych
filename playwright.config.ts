@@ -9,8 +9,10 @@ export default defineConfig({
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
     // Osobna baza, aby testy nie zmieniały danych w local.db.
-    env: { DATABASE_URL: "file:e2e.db" },
-    command: "npm run db:setup && npm run build && npm start -- --port 3100",
+    // Puste hasło oznacza jawne hasło testowe, nawet gdy plik .env podaje inne.
+    env: { DATABASE_URL: "file:e2e.db", SEED_ADMIN_PASSWORD: "" },
+    command:
+      "node scripts/remove-e2e-db.mjs && npm run db:setup && npm run build && npm start -- --port 3100",
     url: baseURL,
     timeout: 180_000,
     reuseExistingServer: false,

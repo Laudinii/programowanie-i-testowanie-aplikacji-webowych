@@ -65,7 +65,7 @@ export default async function CatalogPage({ searchParams }: PageProps<"/">) {
           {products.map((product) => (
             <li
               key={product.id}
-              className="relative flex flex-col rounded-lg border border-stone-200 bg-white p-5 hover:border-stone-500"
+              className="relative flex min-w-0 flex-col rounded-lg border border-stone-200 bg-white p-5 hover:border-stone-500"
             >
               <p className="text-sm text-stone-600">{product.category}</p>
               <h2 className="mt-1 text-lg font-semibold">

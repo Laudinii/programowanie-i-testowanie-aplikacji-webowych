@@ -30,7 +30,7 @@ export function OrderCard({ stored, customerEmail, children }: Props) {
       <ul className="my-4 space-y-1">
         {order.items.map(({ productId, name, unitPrice, quantity }) => (
           <li key={productId} className="flex justify-between gap-4">
-            <span>
+            <span className="min-w-0">
               {name} × {quantity}
             </span>
             <span>{formatMoney(unitPrice.multiply(quantity))}</span>

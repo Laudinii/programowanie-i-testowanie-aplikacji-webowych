@@ -24,7 +24,7 @@ export function CartItemControls({ productId, name, quantity }: Props) {
   }
 
   return (
-    <div>
+    <div className="min-w-0">
       <form noValidate onSubmit={submit} className="flex flex-wrap items-center gap-3 text-sm">
         <input
           // Nowy klucz odświeża pole, gdy liczba sztuk zmieni się na serwerze.

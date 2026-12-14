@@ -36,11 +36,11 @@ export default async function CartPage({ searchParams }: PageProps<"/cart">) {
       <ul className="mt-6 divide-y divide-stone-200 rounded-lg border border-stone-200 bg-white">
         {cart.items.map(({ productId, name, unitPrice, quantity }) => (
           <li key={productId} className="flex flex-wrap items-center justify-between gap-4 p-5">
-            <div>
+            <div className="min-w-0">
               <h2 className="font-semibold">{name}</h2>
               <p className="text-sm text-stone-600">{formatMoney(unitPrice)} za sztukę</p>
             </div>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <div className="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2">
               <CartItemControls productId={productId} name={name} quantity={quantity} />
               <p className="font-bold">{formatMoney(unitPrice.multiply(quantity))}</p>
             </div>
