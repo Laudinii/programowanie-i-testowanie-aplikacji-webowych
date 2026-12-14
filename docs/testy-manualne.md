@@ -2,7 +2,7 @@
 
 Scenariusze sprawdzają to, czego nie ocenia automat: czytelność, wygodę, zrozumiałość komunikatów i działanie w różnych przeglądarkach.
 
-**Wyniki wpisuje osoba, która wykonała test.** Puste pola oznaczają, że scenariusz nie był jeszcze wykonany.
+**Wyniki wpisuje osoba, która wykonała test.** Puste pola oznaczają, że wyniku nie zapisano.
 
 ## Przygotowanie
 

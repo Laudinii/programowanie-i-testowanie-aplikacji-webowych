@@ -12,7 +12,7 @@ Wyniki z 14.12.2026, uzyskane na świeżo sklonowanym repozytorium (Windows 10, 
 | Integracyjne | Vitest             | 110             | wszystkie OK                                 | ok. 20                 |
 | Mutacyjne    | Stryker            | 265 mutantów    | 264 zabite, 99,62%                           | 80%                    |
 | E2E          | Playwright         | 6               | wszystkie OK                                 | 6 scenariuszy          |
-| Manualne     | człowiek           | 10 scenariuszy  | jeszcze niewykonane                          | 10 scenariuszy         |
+| Manualne     | człowiek           | 10 scenariuszy  | wykonane przez autora, bez spisanych wyników  | 10 scenariuszy         |
 
 ESLint, sprawdzanie typów i budowanie wersji produkcyjnej również kończą się bez błędów.
 
@@ -85,7 +85,7 @@ Każdy scenariusz powtórzono 8 razy (48 uruchomień, 14.12.2026) i żaden nie z
 
 ## Testy manualne
 
-Scenariusze i wyniki: [testy-manualne.md](testy-manualne.md).
+Scenariusze: [testy-manualne.md](testy-manualne.md). Autor projektu wykonał je ręcznie 14.12.2026, ale nie spisał szczegółowych wyników.
 
 ## Znalezione błędy
 
@@ -110,4 +110,4 @@ Po poprawkach ten sam skrypt nie wykrył przewijania w poziomie na żadnym spraw
 
 - Płatności są symulowane.
 - Testy E2E działają tylko w Chromium. Inną przeglądarkę sprawdza scenariusz manualny TM-09.
-- Testy automatyczne używają bazy w pliku. Połączenie z Turso wymaga sprawdzenia na wdrożonej aplikacji.
+- Testy automatyczne używają bazy w pliku. Na wdrożonej aplikacji z bazą w Turso sprawdzono osobno katalog, stronę produktu i kontrolę dostępu.

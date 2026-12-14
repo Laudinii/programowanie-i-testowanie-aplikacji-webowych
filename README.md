@@ -4,7 +4,7 @@ Projekt zaliczeniowy z przedmiotu „Programowanie i testowanie aplikacji webowy
 
 Sklep internetowy z katalogiem, koszykiem, kodami rabatowymi, zamówieniami i panelem administratora. Płatności są symulowane, więc nie podawaj prawdziwych danych karty ani kodów BLIK.
 
-**Aplikacja online:** jeszcze niewdrożona.
+**Aplikacja online:** https://programowanie-i-testowanie-aplikacj.vercel.app/
 
 **Technologie:** Next.js, TypeScript, Tailwind CSS, SQLite (libSQL) z Drizzle ORM, Zod, Vitest, Stryker, Playwright.
 
@@ -60,7 +60,7 @@ Przed pierwszym uruchomieniem testów E2E zainstaluj przeglądarkę: `npx playwr
 
 ## Wdrożenie
 
-Aplikacja jest przygotowana do wdrożenia na Vercel z bazą w Turso, bo dysk na Vercel nie jest trwały.
+Aplikacja jest wdrożona na Vercel, a baza jest w Turso, bo dysk na Vercel nie jest trwały.
 
 1. W Turso załóż bazę w regionie AWS Frankfurt (`aws-eu-central-1`). Funkcje Vercel działają w tym samym mieście (`fra1` w `vercel.json`), co skraca czas zapytań.
 2. Utwórz token z prawem zapisu. Skopiuj `.env.example` jako `.env.turso` i wpisz adres bazy, token oraz własne hasło administratora.
