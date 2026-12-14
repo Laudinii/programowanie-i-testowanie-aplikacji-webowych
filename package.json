@@ -10,6 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:setup": "tsx --env-file-if-exists=.env scripts/db-setup.ts",
+    "db:setup:online": "tsx --env-file=.env.turso scripts/db-setup.ts",
     "test:unit": "node scripts/run.mjs vitest run --config vitest.unit.config.mts --coverage",
     "test:integration": "node scripts/run.mjs vitest run --config vitest.integration.config.mts",
     "test:mutation": "node scripts/run.mjs stryker run",

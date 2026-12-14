@@ -1,6 +1,37 @@
 # Sprawozdanie
 
-Dokument w trakcie tworzenia, uzupełniany w kolejnych etapach.
+Projekt: mini-sklep internetowy (Next.js, TypeScript, SQLite). Opis budowy: [architektura.md](architektura.md).
+
+## Podsumowanie testów
+
+Wyniki z 14.12.2026, uzyskane na świeżo sklonowanym repozytorium (Windows 10, Node.js 24).
+
+| Rodzaj       | Narzędzie          | Liczba testów   | Wynik                                        | Cel z planu            |
+| ------------ | ------------------ | --------------- | -------------------------------------------- | ---------------------- |
+| Jednostkowe  | Vitest             | 158             | wszystkie OK, pokrycie `src/domain/` 100%    | ok. 40, pokrycie 90%   |
+| Integracyjne | Vitest             | 110             | wszystkie OK                                 | ok. 20                 |
+| Mutacyjne    | Stryker            | 265 mutantów    | 264 zabite, 99,62%                           | 80%                    |
+| E2E          | Playwright         | 6               | wszystkie OK                                 | 6 scenariuszy          |
+| Manualne     | człowiek           | 10 scenariuszy  | jeszcze niewykonane                          | 10 scenariuszy         |
+
+ESLint, sprawdzanie typów i budowanie wersji produkcyjnej również kończą się bez błędów.
+
+## Testy jednostkowe
+
+Sprawdzają klasy z `src/domain/` oraz odczyt pól formularza produktu, bez bazy i sieci. Nacisk położono na wartości graniczne: liczbę sztuk 0 i 1, rabat większy od koszyka, kartę ważną do bieżącego miesiąca i zaokrąglanie groszy. Data jest przekazywana jako parametr, więc wynik nie zależy od zegara.
+
+Pokrycie jest mierzone tylko dla `src/domain/`: instrukcje 114/114, gałęzie 62/62, funkcje 47/47, linie 105/105.
+
+## Testy integracyjne
+
+Wywołują handlery API razem z serwisami i prawdziwą bazą SQLite w pliku tymczasowym. Najważniejsze sprawdzone przypadki:
+
+- brak towaru wycofuje całe zamówienie (409),
+- odrzucona płatność (402) anuluje zamówienie, a stan magazynowy i koszyk zostają,
+- kwoty przysłane przez przeglądarkę są ignorowane,
+- ostatnią sztukę kupuje tylko jeden z dwóch klientów, a podwójne kliknięcie tworzy jedno zamówienie,
+- klient nie widzi cudzych zamówień (404) i nie ma dostępu do endpointów administratora (403),
+- numer karty nie jest zapisywany.
 
 ## Testy mutacyjne
 
@@ -66,3 +97,17 @@ Błędy z Etapu 7 wykrył pomocniczy skrypt Playwright, który przeszedł aplika
 | Opis wpisany przez administratora w kilku liniach był wyświetlany jako jedna linia                                    | HTML skleja znaki nowej linii                                         | `whitespace-pre-line` na stronie produktu                                                       |
 
 Po poprawkach ten sam skrypt nie wykrył przewijania w poziomie na żadnym sprawdzonym widoku.
+
+## Wnioski
+
+- **Pokrycie nie mówi, czy testy są dobre.** Przy pokryciu 100% testy mutacyjne wskazały cztery miejsca, w których zmiana kodu nie powodowała błędu żadnego testu.
+- **Wynik mutacyjny 100% nie zawsze jest osiągalny.** Ostatni mutant jest równoważny, więc nie da się go zabić testem.
+- **Każdy rodzaj testów sprawdza co innego.** Testy jednostkowe pilnują reguł sklepu, integracyjne uprawnień i transakcji, a E2E całej ścieżki użytkownika.
+- **Testy automatyczne nie oceniają wyglądu.** Błędy układu na telefonie wyszły dopiero przy sprawdzaniu widoków na wąskim ekranie. Dlatego potrzebne są też testy manualne.
+- **Oddzielenie domeny od bazy ułatwia testowanie.** Testy jednostkowe trwają kilka sekund, dzięki czemu testy mutacyjne, które uruchamiają je wielokrotnie, kończą się w niecałą minutę.
+
+## Ograniczenia
+
+- Płatności są symulowane.
+- Testy E2E działają tylko w Chromium. Inną przeglądarkę sprawdza scenariusz manualny TM-09.
+- Testy automatyczne używają bazy w pliku. Połączenie z Turso wymaga sprawdzenia na wdrożonej aplikacji.
