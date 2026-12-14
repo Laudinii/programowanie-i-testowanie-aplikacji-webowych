@@ -12,7 +12,7 @@ Wyniki z 14.12.2026, uzyskane na świeżo sklonowanym repozytorium (Windows 10, 
 | Integracyjne | Vitest             | 110             | wszystkie OK                                 | ok. 20                 |
 | Mutacyjne    | Stryker            | 265 mutantów    | 264 zabite, 99,62%                           | 80%                    |
 | E2E          | Playwright         | 6               | wszystkie OK                                 | 6 scenariuszy          |
-| Manualne     | człowiek           | 10 scenariuszy  | wykonane przez autora, bez spisanych wyników  | 10 scenariuszy         |
+| Manualne     | człowiek           | 10 scenariuszy  | wszystkie OK                                 | 10 scenariuszy         |
 
 ESLint, sprawdzanie typów i budowanie wersji produkcyjnej również kończą się bez błędów.
 
@@ -85,7 +85,7 @@ Każdy scenariusz powtórzono 8 razy (48 uruchomień, 14.12.2026) i żaden nie z
 
 ## Testy manualne
 
-Scenariusze: [testy-manualne.md](testy-manualne.md). Autor projektu wykonał je ręcznie 14.12.2026, ale nie spisał szczegółowych wyników.
+Scenariusze i wyniki: [testy-manualne.md](testy-manualne.md). Autor projektu wykonał je ręcznie 14.12.2026 i wszystkie 10 zakończyło się wynikiem zgodnym z oczekiwanym.
 
 ## Znalezione błędy
 

@@ -2,7 +2,7 @@
 
 Scenariusze sprawdzają to, czego nie ocenia automat: czytelność, wygodę, zrozumiałość komunikatów i działanie w różnych przeglądarkach.
 
-**Wyniki wpisuje osoba, która wykonała test.** Puste pola oznaczają, że wyniku nie zapisano.
+**Wyniki wpisuje osoba, która wykonała test.**
 
 ## Przygotowanie
 
@@ -32,15 +32,15 @@ Scenariusze wykonuj po kolei, bo niektóre korzystają z danych utworzonych wcze
 
 Status: `OK`, `Błąd` albo `Zablokowany`.
 
-| ID    | Faktyczny wynik | Status | Data | Przeglądarka | Wykonał(a) |
-| ----- | --------------- | ------ | ---- | ------------ | ---------- |
-| TM-01 |                 |        |      |              |            |
-| TM-02 |                 |        |      |              |            |
-| TM-03 |                 |        |      |              |            |
-| TM-04 |                 |        |      |              |            |
-| TM-05 |                 |        |      |              |            |
-| TM-06 |                 |        |      |              |            |
-| TM-07 |                 |        |      |              |            |
-| TM-08 |                 |        |      |              |            |
-| TM-09 |                 |        |      |              |            |
-| TM-10 |                 |        |      |              |            |
+| ID    | Faktyczny wynik        | Status | Data       | Przeglądarka | Wykonał(a)       |
+| ----- | ---------------------- | ------ | ---------- | ------------ | ---------------- |
+| TM-01 | Zgodny z oczekiwanym   | OK     | 14.12.2026 | Chrome       | Kamil Krzeminski |
+| TM-02 | Zgodny z oczekiwanym   | OK     | 14.12.2026 | Chrome       | Kamil Krzeminski |
+| TM-03 | Zgodny z oczekiwanym   | OK     | 14.12.2026 | Chrome       | Kamil Krzeminski |
+| TM-04 | Zgodny z oczekiwanym   | OK     | 14.12.2026 | Chrome       | Kamil Krzeminski |
+| TM-05 | Zgodny z oczekiwanym   | OK     | 14.12.2026 | Chrome       | Kamil Krzeminski |
+| TM-06 | Zgodny z oczekiwanym   | OK     | 14.12.2026 | Chrome       | Kamil Krzeminski |
+| TM-07 | Zgodny z oczekiwanym   | OK     | 14.12.2026 | Chrome       | Kamil Krzeminski |
+| TM-08 | Zgodny z oczekiwanym   | OK     | 14.12.2026 | Chrome       | Kamil Krzeminski |
+| TM-09 | Zgodny z oczekiwanym   | OK     | 14.12.2026 | Firefox      | Kamil Krzeminski |
+| TM-10 | Zgodny z oczekiwanym   | OK     | 14.12.2026 | Chrome       | Kamil Krzeminski |
