@@ -3,15 +3,21 @@ import { Money } from "@/domain/money/Money";
 import { Order } from "@/domain/orders/Order";
 import type { OrderStatus } from "@/domain/orders/OrderStatus";
 import type { Database } from "@/server/db/client";
-import { orderItems, orders } from "@/server/db/schema";
+import { orderItems, orders, users } from "@/server/db/schema";
 
 type OrderRow = typeof orders.$inferSelect;
+type ItemRow = typeof orderItems.$inferSelect;
 
 type OrderDetails = Pick<OrderRow, "userId" | "paymentMethod" | "discountCode" | "createdAt">;
 
 export interface StoredOrder extends OrderDetails {
   readonly id: number;
   readonly order: Order;
+}
+
+/** Zamówienie odczytane z bazy razem z adresem klienta. */
+export interface CustomerOrder extends StoredOrder {
+  readonly customerEmail: string;
 }
 
 export class OrderRepository {
@@ -37,18 +43,18 @@ export class OrderRepository {
     });
   }
 
-  async findById(id: number): Promise<StoredOrder | undefined> {
+  async findById(id: number): Promise<CustomerOrder | undefined> {
     const [order] = await this.#find(eq(orders.id, id));
     return order;
   }
 
   /** Od najnowszego. */
-  listByUser(userId: number): Promise<StoredOrder[]> {
+  listByUser(userId: number): Promise<CustomerOrder[]> {
     return this.#find(eq(orders.userId, userId));
   }
 
   /** Zamówienia wszystkich klientów, od najnowszego. */
-  listAll(): Promise<StoredOrder[]> {
+  listAll(): Promise<CustomerOrder[]> {
     return this.#find();
   }
 
@@ -64,27 +70,31 @@ export class OrderRepository {
     return result.rowsAffected === 1;
   }
 
-  async #find(condition?: SQL): Promise<StoredOrder[]> {
+  async #find(condition?: SQL): Promise<CustomerOrder[]> {
     const rows = await this.db
-      .select()
+      .select({ row: orders, item: orderItems, customerEmail: users.email })
       .from(orders)
+      .innerJoin(users, eq(users.id, orders.userId))
       .innerJoin(orderItems, eq(orderItems.orderId, orders.id))
       .where(condition)
       .orderBy(desc(orders.id), asc(orderItems.productId));
 
-    const grouped = new Map<number, { row: OrderRow; items: (typeof orderItems.$inferSelect)[] }>();
-    for (const { orders: row, order_items: item } of rows) {
-      const group = grouped.get(row.id) ?? { row, items: [] };
+    const grouped = new Map<number, { row: OrderRow; customerEmail: string; items: ItemRow[] }>();
+    for (const { row, item, customerEmail } of rows) {
+      const group = grouped.get(row.id) ?? { row, customerEmail, items: [] };
       group.items.push(item);
       grouped.set(row.id, group);
     }
-    return [...grouped.values()].map(({ row, items }) => toStoredOrder(row, items));
+    return [...grouped.values()].map(({ row, customerEmail, items }) => ({
+      ...toStoredOrder(row, items),
+      customerEmail,
+    }));
   }
 }
 
 function toStoredOrder(
   { status, discountGrosze, ...details }: OrderRow,
-  items: (typeof orderItems.$inferSelect)[],
+  items: ItemRow[],
 ): StoredOrder {
   return {
     ...details,

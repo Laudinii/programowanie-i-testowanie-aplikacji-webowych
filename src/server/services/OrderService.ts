@@ -1,10 +1,16 @@
+import { InvalidStatusChangeError } from "@/domain/errors";
 import { Order } from "@/domain/orders/Order";
+import type { OrderStatus } from "@/domain/orders/OrderStatus";
 import { createPaymentMethod, type PaymentDetails } from "@/domain/payments/createPaymentMethod";
 import type { Database } from "@/server/db/client";
 import { ServiceError } from "@/server/errors";
 import { CartRepository } from "@/server/repositories/CartRepository";
 import { DiscountCodeRepository } from "@/server/repositories/DiscountCodeRepository";
-import { OrderRepository, type StoredOrder } from "@/server/repositories/OrderRepository";
+import {
+  type CustomerOrder,
+  OrderRepository,
+  type StoredOrder,
+} from "@/server/repositories/OrderRepository";
 import { ProductRepository } from "@/server/repositories/ProductRepository";
 import { outOfStock, requireDiscount } from "./CartService";
 
@@ -77,4 +83,45 @@ export class OrderService {
     const stored = await new OrderRepository(this.db).findById(id);
     return stored?.userId === userId ? stored : undefined;
   }
+
+  /** Zamówienia wszystkich klientów od najnowszego. Tylko dla administratora. */
+  listAll(): Promise<CustomerOrder[]> {
+    return new OrderRepository(this.db).listAll();
+  }
+
+  /**
+   * Zmienia status zamówienia. Tylko dla administratora. O dozwolonych zmianach decyduje
+   * `Order`, a anulowanie zwraca zarezerwowane sztuki do magazynu.
+   */
+  async changeStatus(id: number, next: OrderStatus): Promise<CustomerOrder> {
+    return this.db.transaction(async (tx) => {
+      const orders = new OrderRepository(tx);
+      const stored = await orders.findById(id);
+      if (!stored) throw new ServiceError("not_found", "Nie znaleziono zamówienia");
+
+      const { order } = stored;
+      const previous = order.status;
+      try {
+        order.changeStatus(next);
+      } catch (error) {
+        throw error instanceof InvalidStatusChangeError ? statusConflict() : error;
+      }
+      if (!(await orders.changeStatus(id, previous, next))) throw statusConflict();
+
+      if (next === "cancelled") {
+        const products = new ProductRepository(tx);
+        for (const { productId, quantity } of order.items) {
+          await products.increaseStock(productId, quantity);
+        }
+      }
+      return stored;
+    });
+  }
+}
+
+function statusConflict(): ServiceError {
+  return new ServiceError(
+    "conflict",
+    "Tej zmiany statusu nie można wykonać. Odśwież stronę, aby zobaczyć aktualny status.",
+  );
 }

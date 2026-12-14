@@ -1,4 +1,4 @@
-import type { StoredOrder } from "@/server/repositories/OrderRepository";
+import type { CustomerOrder, StoredOrder } from "@/server/repositories/OrderRepository";
 import { toItemJson } from "./cartJson";
 
 /** Publiczna postać zamówienia w API. */
@@ -14,4 +14,9 @@ export function toOrderJson({ id, order, paymentMethod, discountCode, createdAt 
     discountGrosze: order.discount.grosze,
     totalGrosze: order.total.grosze,
   };
+}
+
+/** Zamówienie w API administratora, razem z adresem klienta. */
+export function toAdminOrderJson(order: CustomerOrder) {
+  return { ...toOrderJson(order), customerEmail: order.customerEmail };
 }

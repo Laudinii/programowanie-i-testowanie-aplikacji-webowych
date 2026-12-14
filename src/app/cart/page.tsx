@@ -3,7 +3,7 @@ import Link from "next/link";
 import { firstValue } from "@/components/firstValue";
 import { formatMoney } from "@/components/formatMoney";
 import { Totals } from "@/components/Totals";
-import { requireCustomer } from "@/server/http/requireCustomer";
+import { requireCustomer } from "@/server/http/pageAccess";
 import { getCartService } from "@/server/services";
 import { CartItemControls } from "./CartItemControls";
 import { DiscountForm } from "./DiscountForm";

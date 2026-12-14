@@ -24,6 +24,16 @@ export async function Header() {
                   </Link>
                 </>
               )}
+              {account.role === "admin" && (
+                <>
+                  <Link href="/admin/products" className="underline">
+                    Produkty
+                  </Link>
+                  <Link href="/admin/orders" className="underline">
+                    Zamówienia
+                  </Link>
+                </>
+              )}
               <span className="break-all">
                 {account.email}
                 {account.role === "admin" && " (administrator)"}
