@@ -8,6 +8,22 @@ Sklep internetowy z katalogiem, koszykiem, kodami rabatowymi, zamówieniami i pa
 
 **Technologie:** Next.js, TypeScript, Tailwind CSS, SQLite (libSQL) z Drizzle ORM, Zod, Vitest, Stryker, Playwright.
 
+## Testy
+
+Projekt zawiera pięć rodzajów testów:
+
+| Rodzaj       | Gdzie zobaczyć                                                                             | Liczba         | Wynik                    | Uruchomienie               |
+| ------------ | ------------------------------------------------------------------------------------------ | -------------- | ------------------------ | -------------------------- |
+| Jednostkowe  | [tests/unit](tests/unit)                                                                   | 158            | OK, pokrycie domeny 100% | `npm run test:unit`        |
+| Integracyjne | [tests/integration](tests/integration)                                                     | 110            | OK                       | `npm run test:integration` |
+| Mutacyjne    | [wyniki](docs/sprawozdanie.md#testy-mutacyjne), [konfiguracja](stryker.config.json)         | 265 mutantów   | 99,62% zabitych          | `npm run test:mutation`    |
+| E2E          | [tests/e2e](tests/e2e)                                                                     | 6              | OK                       | `npm run test:e2e`         |
+| Manualne     | [docs/testy-manualne.md](docs/testy-manualne.md)                                           | 10 scenariuszy | OK                       | ręcznie                    |
+
+Testy mutacyjne nie mają osobnych plików: Stryker celowo psuje kod z `src/domain` i sprawdza, czy testy jednostkowe to wykryją.
+
+Omówienie wyników, znalezione błędy i wnioski są w [sprawozdaniu](docs/sprawozdanie.md).
+
 ## Uruchomienie
 
 Potrzebny jest Node.js 24.
